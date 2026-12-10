@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One degree of freedom remains in scope. Exact division would give a polynomial separation potential, which belongs to the preceding polynomial setting.",
+      "clause": "rational-parameters",
+      "conclusion": "These conditions specify the family in the antecedent of the pointwise criterion and leave the existence of saddles to that criterion.",
+      "definitions": "The parameter predicate uses monicity, natural degree, and a coefficient test to express the normalized numerator. Its divisibility predicate characterizes polynomial quotients.",
+      "dependencies": "Equation (24) gives the normalized numerator and denominator degrees. The paragraph immediately before Problem 4 specifies the multicomponent nonpolynomial rational case.",
+      "hypotheses": "The order exceeds one, the numerator has degree twice the degrees of freedom plus the order, its next coefficient vanishes, and the nonzero denominator has degree at most the order and fails to divide the numerator.",
+      "nonvacuity": "With both parameters equal to two, a monic even sextic and a linear denominator coprime to it meet the required degree and normalization bounds.",
+      "quantifiers": "The natural parameter k ranges freely and k plus one ranges over all positive numbers of degrees of freedom. The multicomponent order n is also universally quantified.",
+      "scope_and_credit": "Bolsinov, Konyaev, and Matveev supply the normalization in Section 3. The manuscript uses that fixed family for the local saddle question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cancellation can admit new phase points. Each presentation carries its own matrix invertibility test, which preserves the manuscript distinction at removable poles.",
+      "clause": "rational-presentation",
+      "conclusion": "The pointwise equivalence uses the new pair in both the integrals and the residual. The domain uses the denominator of that same pair.",
+      "definitions": "The cross-product equality gives equality of rational functions because both denominators are nonzero. IsCoprime expresses a reduced presentation over the real polynomial ring.",
+      "dependencies": "Section 3 uses a rational function evaluated at the companion operator. Cross multiplication and the real polynomial Bézout property give the manuscript presentation convention.",
+      "hypotheses": "Lean requires a nonzero new denominator and either the original numerator and denominator pair or a coprime numerator and denominator pair.",
+      "nonvacuity": "The original presentation is always permitted. Removing a greatest common divisor over the real polynomial ring also gives an admissible reduced presentation.",
+      "quantifiers": "For every source numerator and denominator the proposition ranges over all candidate presentation pairs meeting the listed equalities and coprimality option.",
+      "scope_and_credit": "The source supplies the rational potential. The frozen manuscript gives the explicit alternatives for presenting it and makes each regular domain precise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the companion entry is the negative first coefficient and the cometric entry is one. The index after the antidiagonal converts to a valid zero-based index in higher dimensions.",
+      "clause": "companion-and-cometric",
+      "conclusion": "The definitions encode the manuscript characteristic polynomial, companion matrix, and contravariant metric used by the integrals and the saddle criterion.",
+      "definitions": "The companion has the negative coefficient vector as its first column and unit superdiagonal. The cometric has zeros before the antidiagonal, unit antidiagonal, and the specified coefficient entries after it.",
+      "dependencies": "The matrix entries come from equations (18) and (19). The companion characteristic polynomial uses descending powers in the same coefficient order.",
+      "hypotheses": "The number of degrees of freedom is positive. These algebraic matrix formulas apply to every real configuration before the regular-domain restriction.",
+      "nonvacuity": "Every real coefficient vector defines both matrices. The unit antidiagonal and zeros before it make the cometric invertible for every configuration.",
+      "quantifiers": "Every real configuration supplies one coefficient vector, and the matrix definitions range over all pairs of indices for the chosen number of degrees of freedom.",
+      "scope_and_credit": "The matrices are those of Section 3. The Lean index conversion preserves the source and manuscript entries across dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated or nonreal eigenvalue is admissible whenever the denominator matrix stays invertible. A zero determinant excludes the point from that presentation.",
+      "clause": "cotangent-domain",
+      "conclusion": "The domain guard restricts the pointwise equivalence to where the rational matrix evaluation and the local Hamiltonian derivatives are defined.",
+      "definitions": "Polynomial evaluation is the finite sum of coefficients times matrix powers. The regular set is the nonvanishing locus of the determinant of the denominator evaluated at the companion.",
+      "dependencies": "Section 3 explicitly permits rational potentials with poles. The frozen manuscript expresses regularity of that rational evaluation by a determinant test.",
+      "hypotheses": "The presentation denominator must be a nonzero polynomial and its matrix evaluation at the given point must be invertible.",
+      "nonvacuity": "For the denominator s minus two and characteristic polynomial s squared minus one the matrix denominator is invertible, so the regular set contains that configuration.",
+      "quantifiers": "The restriction applies at each real configuration under the universal phase-point binder. All canonical real momenta are admitted over such a configuration.",
+      "scope_and_credit": "The domain is the manuscript realization of the rational companion system. The guard preserves the selected question on each regular cotangent bundle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cofactor coefficient of index zero is the identity because the lower-term sum is empty. Matrix evaluation also handles repeated eigenvalues within the determinant domain.",
+      "clause": "commuting-integrals",
+      "conclusion": "The double sum is the quadratic expression in the momentum with cofactor times cometric, divided by two. It is added to the matching potential coefficient, and the index-zero integral is the Hamiltonian.",
+      "definitions": "The powers and lower terms in the cofactor coefficient are the coefficients of the adjugate polynomial. Acting by each companion power of degree below the dimension on the last basis vector produces the corresponding basis vector in reverse order, so the last column gives the potential coefficients.",
+      "dependencies": "Propositions 3.1 and 3.2 and equations (20) and (21) give the construction. Symmetry of the cofactor times the cometric identifies the displayed scalar expression with the source pairing. Equations (23) and (24) and Example 3.2 fix the separation sign.",
+      "hypotheses": "On the determinant domain the matrix inverse used for the potential is defined. The coordinate slots specify canonical position and momentum.",
+      "nonvacuity": "The index-zero integral exists in every admitted dimension. The cometric and the rational value on the regular set determine its kinetic and potential terms.",
+      "quantifiers": "One integral is defined for each index from zero up to the number of degrees of freedom minus one, with a common pair of phase coordinate vectors.",
+      "scope_and_credit": "The paper supplies the commuting family and the separation relation. The frozen Lean target defines this particular family, so commutation is a property of that construction rather than extra input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero, repeated, or nonreal eigenvalue in a given combination prevents that combination from being a witness. A different combination may still witness the predicate.",
+      "clause": "linearized-saddle",
+      "conclusion": "Common criticality gives rank zero and the existence of the indicated simple real spectrum in the span of linearizations specifies the fully hyperbolic nondegenerate saddle.",
+      "definitions": "Iterated directional Fréchet derivatives encode the Hessian. The positive momentum derivative and negative configuration derivative form the canonical Hamiltonian linearization, and the characteristic polynomial factorization records the whole real spectrum.",
+      "dependencies": "The canonical Hamiltonian equations and linearity of differentiation identify the linearization of the weighted integral with the weighted linearization. Commuting Hamiltonians at a common critical point give commuting linearizations.",
+      "hypotheses": "The regular set provides the smooth local Hamiltonians for the derivative expressions. The all-hyperbolic convention is stated explicitly in the manuscript.",
+      "nonvacuity": "On a direct sum of hyperbolic Williamson blocks the independent block coefficients can be chosen nonzero with distinct absolute values. The two real eigenvalues per block are then distinct across the full sum.",
+      "quantifiers": "All first differentials vanish at the chosen point. There must exist one real weight vector and one array of twice the dimension in pairwise distinct nonzero real eigenvalues.",
+      "scope_and_credit": "Problem 3 conjecture C2 describes a saddle-saddle equilibrium in two degrees of freedom. The manuscript explicitly extends that saddle meaning to only hyperbolic blocks in arbitrary dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero quotient fails the strict sign, and the complete injective real factorization rules out both repeated and nonreal characteristic roots.",
+      "clause": "polynomial-sign-criterion",
+      "conclusion": "The right-hand predicate requires zero momentum and divisibility by the characteristic polynomial squared, together with a full set of distinct real roots satisfying the negative quotient test.",
+      "definitions": "The residual is the numerator minus the presentation denominator times the coefficient polynomial of the matrix potential. Two polynomial derivatives and evaluation give the displayed numerator of the quotient.",
+      "dependencies": "The test uses the same coefficient order as the integrals. Factorization of the monic characteristic polynomial into linear factors encodes exactly the listed roots without requiring a root ordering.",
+      "hypotheses": "The denominator matrix is invertible at the point. Its eigenvalue at each real root is the denominator evaluated there, so the scalar denominator cannot vanish at such a root.",
+      "nonvacuity": "Use characteristic roots one and minus one. Take the numerator to be the product of the square of the characteristic polynomial and the sum of s squared and one. With denominator s minus two and zero momentum, the remainder coefficients are zero and the two quotients are negative.",
+      "quantifiers": "At a fixed regular phase point the test asks for a list of as many distinct real roots as the number of degrees of freedom, with the strict inequality at every root.",
+      "scope_and_credit": "The residual test is the proposed answer in the frozen manuscript. The original authors posed the question and supplied the system and its separation relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The regular domain can contain collision and nonreal-spectrum configurations. A necessity argument must rule such cases out for a fully hyperbolic saddle.",
+      "clause": "pointwise-equivalence",
+      "conclusion": "Both implications are obligations. The pointwise statement identifies all such points, and a system has such a saddle exactly when the resulting set of points is inhabited.",
+      "definitions": "The left side is the common critical point with a simple nonzero real linearized spectrum. The right side is the three-part test using the same presentation and phase point.",
+      "dependencies": "The abstract pointwise interpretation uses the regular cotangent domain, rank and spectral definitions, and criterion above. Section 3, Problem 4 supplies the original local question.",
+      "hypotheses": "The equivalence is inside every rational parameter and presentation guard, with no assumption of simple spectrum for the companion, a chosen common level, or a soliton solution.",
+      "nonvacuity": "The admissible even sextic and linear denominator example realizes the right side of the equivalence. Existence is investigated separately for each choice of potential.",
+      "quantifiers": "For every permitted dimension, order, coefficient set, presentation, and regular phase point, the fully hyperbolic rank-zero predicate is equivalent to the residual test.",
+      "scope_and_credit": "The authors explicitly ask this local question on PDF page 25. Soliton-producing potentials and singular-fiber topology have their own sentences there, and the archived wall-reflection result addresses Problem 16.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1618da23aa9c9512695a680dff06bebf14c9f5af0bb74eafe813e281a1ae7b10",
+  "repository": "lean4human/L4H-20261210-215935-46B2-BenentiRankZeroNondegenerateSaddleCriterion",
+  "reviewer_operation": "site-review-J1xAGeXitB63O6NLAFicd5jGPObv_Bg_8CO4r0zxrOY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the explicit rank-zero saddle question in Section 3, Problem 4. It carries over the normalized multicomponent rational system, identifies the regular cotangent domain, and makes the saddle-saddle interpretation explicit for every dimension. The same phase points and presentation enter the definition and the proposed biconditional, which gives location and hence existence. Problem 4 treats the construction of soliton-producing potentials and the topology of singular fibers in separate sentences. The proposed algebraic criterion belongs to the frozen manuscript, and the paper is credited for the original question and construction.",
+  "source_digest": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286",
+  "target_id": "proposition"
+}
