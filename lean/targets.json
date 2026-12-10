@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215935-46B2-BenentiRankZeroNondegenerateSaddleCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the rational Benenti system below, determine exactly when it has a rank-zero nondegenerate saddle and locate every such point. In the saddle-saddle sense of the preceding example, a saddle here has $N$ hyperbolic Williamson blocks. Equivalently, it is a common critical point of the $H_i$ at which some real linear combination of their linearized Hamiltonian vector fields has $2N$ distinct nonzero real eigenvalues.\n\nAt any phase point $(w,p)$ in the domain, set $P_w(s)=a(s)-b(s)G_w(s)$. Prove or refute the proposed criterion. The point is a rank-zero nondegenerate saddle if and only if $p=0$, $\\chi_w^2\\mid P_w$, and $\\chi_w$ has $N$ distinct real roots $q_1,\\ldots,q_N$ satisfying\n$$\n\\frac{P_w''(q_j)}{b(q_j)}<0\\qquad (1\\le j\\le N).\n$$",
+          "title": "Rank-zero nondegenerate saddles in rational Benenti systems",
+          "value": "The criterion would identify all fully hyperbolic equilibria of the rational reductions directly from their spectral data. These equilibria select singular fibers for studying homoclinic dynamics and the associated soliton-like solutions."
+        },
+        "zh": {
+          "statement": "对下述有理 Benenti 系统，求秩零非退化鞍点存在的充要条件，并确定所有这类点的位置。沿用前例的鞍–鞍语义，这里的鞍点具有 $N$ 个 Williamson 双曲块。等价地，该点是全体 $H_i$ 的共同临界点，而且这些哈密顿向量场在该点的线性化存在一个实线性组合，其特征值为 $2N$ 个互异的非零实数。\n\n在定义域中的任一相点 $(w,p)$，令 $P_w(s)=a(s)-b(s)G_w(s)$。证明或否证如下判据。该点为秩零非退化鞍点当且仅当 $p=0$、$\\chi_w^2\\mid P_w$，并且 $\\chi_w$ 有 $N$ 个互异实根 $q_1,\\ldots,q_N$ 满足\n$$\n\\frac{P_w''(q_j)}{b(q_j)}<0\\qquad (1\\le j\\le N).\n$$",
+          "title": "有理 Benenti 系统的秩零非退化鞍点",
+          "value": "这一判据将直接从谱数据识别有理约化系统中的全部全双曲平衡点，并确定哪些奇异纤维适合进一步研究同宿动力学及其相关的类孤子解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 3, Problem 4, PDF page 25, the sentence on rank-zero nondegenerate saddle points.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev pose the saddle-point question. Section 3 supplies the metric, the commuting integrals and the separation relation. This registration proposes a polynomial criterion for their question.",
+        "revision": "40d6ffb9385430785f54b721dd50eb02845f9a86",
+        "sha256": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286"
+      },
+      "state": "preparing",
+      "target_digest": "da006283866ee72e8ddfe89f18365bfb0c4d542d31c70e7cdc8d5afbb3d07941"
+    }
+  }
 }
