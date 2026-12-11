@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and $n>1$ be integers. Let $c,m\\in\\mathbb R[s]$, with $c$ monic of degree $2N+n$, the coefficient of $s^{2N+n-1}$ equal to zero, and $m\\ne 0$ of degree at most $n$. Require $m\\nmid c$, so the separation potential $R=-2c/m$ is rational and nonpolynomial.",
+      "id": "rational-parameters",
+      "lean_fragment": "    let bkmParameters (n : ℕ) (c m : Polynomial ℝ) : Prop :=\n      1 < n ∧ c.Monic ∧ c.natDegree = 2 * (k + 1) + n ∧\n        c.coeff (2 * (k + 1) + n - 1) = 0 ∧\n        m ≠ 0 ∧ m.natDegree ≤ n ∧ ¬ m ∣ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the given presentation $(a,b)=(c,m)$, or any reduced presentation $a/b=c/m$ with $b\\ne 0$ and $\\gcd(a,b)=1$ up to a nonzero constant.",
+      "id": "rational-presentation",
+      "lean_fragment": "    ∀ (n : ℕ) (c m a b : Polynomial ℝ),\n      bkmParameters n c m → b ≠ 0 → c * b = m * a →\n      ((a = c ∧ b = m) ∨ IsCoprime a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w=(w_1,\\ldots,w_N)\\in\\mathbb R^N$, let $\\chi_w(s)=s^N+w_1s^{N-1}+\\cdots+w_N$. The companion matrix $M(w)$ has first column $(-w_1,\\ldots,-w_N)^{\\mathsf T}$, ones on the superdiagonal, and zeros elsewhere. The contravariant metric matrix $B=g^{-1}$ from equation (19) has entries $B_{ij}=0$ for $i+j<N+1$, $B_{ij}=1$ for $i+j=N+1$, and $B_{ij}=w_{i+j-N-1}$ for $i+j>N+1$.",
+      "id": "companion-and-cometric",
+      "lean_fragment": "    let coefficientPolynomial (w : Fin (k + 1) → ℝ) : Polynomial ℝ :=\n      Finset.univ.sum fun i : Fin (k + 1) => Polynomial.C (w i) * Polynomial.X ^ (k - i.val)\n\n    let spectralPolynomial (w : Fin (k + 1) → ℝ) : Polynomial ℝ :=\n      Polynomial.X ^ (k + 1) + coefficientPolynomial w\n\n    let companion (w : Fin (k + 1) → ℝ) : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      Matrix.of fun i j =>\n        if j.val = 0 then -w i else if j.val = i.val + 1 then 1 else 0\n\n    let cometric (w : Fin (k + 1) → ℝ) : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      Matrix.of fun i j =>\n        if i.val + j.val < k then 0\n        else if i.val + j.val = k then 1\n        else w ⟨i.val + j.val - k - 1, by\n          have hi := i.isLt\n          have hj := j.isLt\n          omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase space is the canonical cotangent bundle of $U_b=\\{w\\in\\mathbb R^N:\\det b(M(w))\\ne 0\\}$, with canonical momentum $p\\in\\mathbb R^N$. The quantifier over $w$ includes repeated and nonreal roots of $\\chi_w$ whenever $w\\in U_b$.",
+      "id": "cotangent-domain",
+      "lean_fragment": "    let evaluateMatrix (a : Polynomial ℝ) (M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ) :\n        Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      (Finset.range (a.natDegree + 1)).sum fun j => a.coeff j • M ^ j\n\n    let potentialDomain (b : Polynomial ℝ) (w : Fin (k + 1) → ℝ) : Prop :=\n      (evaluateMatrix b (companion w)).det ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the coefficients $g_j(w)$ and matrices $A_i(w)$ by\n$$\nG_w(s)=\\sum_{i=0}^{N-1}g_{i+1}(w)s^{N-1-i},\\qquad\nG_w(M)=a(M)b(M)^{-1},\\qquad\n\\operatorname{adj}(sI-M)=\\sum_{i=0}^{N-1}s^{N-1-i}A_i.\n$$\nThe commuting integrals are $H_i(w,p)=\\frac12 p^{\\mathsf T}A_i(w)B(w)p+g_{i+1}(w)$ for $0\\le i<N$. Here $H_0$ is the Hamiltonian. In real distinct-eigenvalue coordinates the separation term is $-R/2=a/b$.",
+      "id": "commuting-integrals",
+      "lean_fragment": "    let potentialCoefficients (a b : Polynomial ℝ) (w : Fin (k + 1) → ℝ) :\n        Fin (k + 1) → ℝ :=\n      let M := companion w\n      let symmetry := evaluateMatrix a M * (evaluateMatrix b M)⁻¹\n      fun i => symmetry i (Fin.last k)\n\n    let cofactorCoefficient (w : Fin (k + 1) → ℝ) (i : Fin (k + 1)) :\n        Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      (companion w) ^ i.val +\n        Finset.univ.sum fun j : Fin i.val =>\n          w ⟨j.val, by\n            have hi := i.isLt\n            have hj := j.isLt\n            omega⟩ • (companion w) ^ (i.val - 1 - j.val)\n\n    let configuration (z : Fin 2 × Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=\n      fun i => z (0, i)\n\n    let momentum (z : Fin 2 × Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=\n      fun i => z (1, i)\n\n    let firstIntegral (a b : Polynomial ℝ) (i : Fin (k + 1))\n        (z : Fin 2 × Fin (k + 1) → ℝ) : ℝ :=\n      let w := configuration z\n      let p := momentum z\n      let kinetic := cofactorCoefficient w i * cometric w\n      (Finset.univ.sum fun u : Fin (k + 1) =>\n        Finset.univ.sum fun v : Fin (k + 1) => p u * kinetic u v * p v) / 2 +\n        potentialCoefficients a b w i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the rational Benenti system below, determine exactly when it has a rank-zero nondegenerate saddle and locate every such point. In the saddle-saddle sense of the preceding example, a saddle here has $N$ hyperbolic Williamson blocks. Equivalently, it is a common critical point of the $H_i$ at which some real linear combination of their linearized Hamiltonian vector fields has $2N$ distinct nonzero real eigenvalues.",
+      "id": "linearized-saddle",
+      "lean_fragment": "    let basisVector (i : Fin 2 × Fin (k + 1)) : Fin 2 × Fin (k + 1) → ℝ :=\n      fun j => if j = i then 1 else 0\n\n    let hessian (H : (Fin 2 × Fin (k + 1) → ℝ) → ℝ)\n        (z u v : Fin 2 × Fin (k + 1) → ℝ) : ℝ :=\n      fderiv ℝ (fun y => fderiv ℝ H y v) z u\n\n    let linearizedFlow (H : (Fin 2 × Fin (k + 1) → ℝ) → ℝ)\n        (z : Fin 2 × Fin (k + 1) → ℝ) :\n        Matrix (Fin 2 × Fin (k + 1)) (Fin 2 × Fin (k + 1)) ℝ :=\n      Matrix.of fun i j =>\n        if i.1 = 0 then hessian H z (basisVector j) (basisVector (1, i.2))\n        else -hessian H z (basisVector j) (basisVector (0, i.2))\n\n    let splitWithDistinctRoots {ι : Type} [Fintype ι]\n        (a : Polynomial ℝ) (r : ι → ℝ) : Prop :=\n      Function.Injective r ∧ a = Finset.univ.prod (fun i => Polynomial.X - Polynomial.C (r i))\n\n    let isNondegenerateRankZeroSaddle (a b : Polynomial ℝ)\n        (z : Fin 2 × Fin (k + 1) → ℝ) : Prop :=\n      (∀ i : Fin (k + 1), fderiv ℝ (firstIntegral a b i) z = 0) ∧\n      ∃ (weights : Fin (k + 1) → ℝ) (r : Fin 2 × Fin (k + 1) → ℝ),\n        let H : (Fin 2 × Fin (k + 1) → ℝ) → ℝ := fun y =>\n          Finset.univ.sum fun i : Fin (k + 1) => weights i * firstIntegral a b i y\n        (∀ i, r i ≠ 0) ∧ splitWithDistinctRoots (linearizedFlow H z).charpoly r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At any phase point $(w,p)$ in the domain, set $P_w(s)=a(s)-b(s)G_w(s)$. Prove or refute the proposed criterion. The point is a rank-zero nondegenerate saddle if and only if $p=0$, $\\chi_w^2\\mid P_w$, and $\\chi_w$ has $N$ distinct real roots $q_1,\\ldots,q_N$ satisfying\n$$\n\\frac{P_w''(q_j)}{b(q_j)}<0\\qquad (1\\le j\\le N).\n$$",
+      "id": "polynomial-sign-criterion",
+      "lean_fragment": "    let saddleCriterion (a b : Polynomial ℝ) (z : Fin 2 × Fin (k + 1) → ℝ) : Prop :=\n      let w := configuration z\n      let chi := spectralPolynomial w\n      let P := a - b * coefficientPolynomial (potentialCoefficients a b w)\n      momentum z = 0 ∧ chi ^ 2 ∣ P ∧\n        ∃ q : Fin (k + 1) → ℝ, splitWithDistinctRoots chi q ∧\n          ∀ i, P.derivative.derivative.eval (q i) / b.eval (q i) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At any phase point $(w,p)$ in the domain, set $P_w(s)=a(s)-b(s)G_w(s)$. Prove or refute the proposed criterion. The point is a rank-zero nondegenerate saddle if and only if $p=0$, $\\chi_w^2\\mid P_w$, and $\\chi_w$ has $N$ distinct real roots $q_1,\\ldots,q_N$ satisfying\n$$\n\\frac{P_w''(q_j)}{b(q_j)}<0\\qquad (1\\le j\\le N).\n$$",
+      "id": "pointwise-equivalence",
+      "lean_fragment": "    ∀ (n : ℕ) (c m a b : Polynomial ℝ),\n      bkmParameters n c m → b ≠ 0 → c * b = m * a →\n      ((a = c ∧ b = m) ∨ IsCoprime a b) →\n      ∀ z : Fin 2 × Fin (k + 1) → ℝ, potentialDomain b (configuration z) →\n        (isNondegenerateRankZeroSaddle a b z ↔ saddleCriterion a b z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40d6ffb9385430785f54b721dd50eb02845f9a86",
+  "reading": {
+    "en": {
+      "contribution": "The proposed criterion describes every fully hyperbolic common equilibrium. It requires zero momentum, divisibility by the square of the characteristic polynomial, and simple real roots at which the second derivative of the residual polynomial divided by the denominator is negative.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the question in Problem 4 of their 2026 preprint and defined the system in Section 3. The explicit criterion is proposed in the frozen manuscript for proof or disproof.",
+      "motivation": "Equilibria with only hyperbolic blocks identify singular fibers in which one can look for homoclinic trajectories and the associated soliton-like solutions.",
+      "statement": "For the rational Benenti system below, determine exactly when it has a rank-zero nondegenerate saddle and locate every such point. In the saddle-saddle sense of the preceding example, a saddle here has $N$ hyperbolic Williamson blocks. Equivalently, it is a common critical point of the $H_i$ at which some real linear combination of their linearized Hamiltonian vector fields has $2N$ distinct nonzero real eigenvalues.\n\nAt any phase point $(w,p)$ in the domain, set $P_w(s)=a(s)-b(s)G_w(s)$. Prove or refute the proposed criterion. The point is a rank-zero nondegenerate saddle if and only if $p=0$, $\\chi_w^2\\mid P_w$, and $\\chi_w$ has $N$ distinct real roots $q_1,\\ldots,q_N$ satisfying\n$$\n\\frac{P_w''(q_j)}{b(q_j)}<0\\qquad (1\\le j\\le N).\n$$",
+      "title": "Rank-zero nondegenerate saddles in rational Benenti systems"
+    },
+    "zh": {
+      "contribution": "拟议判据刻画所有全双曲的共同平衡点。它要求动量为零，余差多项式可被特征多项式的平方整除，且特征多项式的根均为实单根，在每个根处余差多项式的二阶导数除以分母所得的商严格为负。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在 2026 年预印本第 4 题提出这一问题，并在第 3 节定义相应系统。冻结题面提出明确的判据，供证明或否证。",
+      "motivation": "所有线性化块均为双曲型的平衡点可定位值得研究的奇异纤维，并为寻找同宿轨道及相应的类孤子解提供起点。",
+      "statement": "对下述有理 Benenti 系统，求秩零非退化鞍点存在的充要条件，并确定所有这类点的位置。沿用前例的鞍–鞍语义，这里的鞍点具有 $N$ 个 Williamson 双曲块。等价地，该点是全体 $H_i$ 的共同临界点，而且这些哈密顿向量场在该点的线性化存在一个实线性组合，其特征值为 $2N$ 个互异的非零实数。\n\n在定义域中的任一相点 $(w,p)$，令 $P_w(s)=a(s)-b(s)G_w(s)$。证明或否证如下判据。该点为秩零非退化鞍点当且仅当 $p=0$、$\\chi_w^2\\mid P_w$，并且 $\\chi_w$ 有 $N$ 个互异实根 $q_1,\\ldots,q_N$ 满足\n$$\n\\frac{P_w''(q_j)}{b(q_j)}<0\\qquad (1\\le j\\le N).\n$$",
+      "title": "有理 Benenti 系统的秩零非退化鞍点"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215935-46B2-BenentiRankZeroNondegenerateSaddleCriterion",
+  "review_scope": {
+    "boundary_cases": "One degree of freedom is included. Repeated roots and nonreal roots are allowed in the regular domain and fail the simple real root condition on the criterion side. A zero derivative quotient fails the strict inequality. A cancelled factor may change the regular domain for the presentation.",
+    "correspondence": {
+      "conclusion": "The point is a fully hyperbolic rank-zero equilibrium exactly when the momentum vanishes, the characteristic polynomial squared divides the residual, and all characteristic roots are distinct real numbers with the strict negative derivative quotient.",
+      "correspondence": "The companion dimensions are related by taking the Lean parameter one less than the number of degrees of freedom. Last-column extraction gives the coefficients in descending powers, and the characteristic polynomials in the two root tests belong to different matrices.",
+      "definitions": "Equations (18) and (19) supply the companion tensor and cometric. Propositions 3.1 and 3.2 supply the integrals. Equation (24) supplies the potential, and Example 3.2 gives the sign convention for the separation potential.",
+      "hypotheses": "Use the normalized multicomponent rational family of Section 3. For each presentation the denominator must be nonzero and invertible at the companion matrix. Every real phase point of that domain is quantified.",
+      "reviewer": "site-review-J1xAGeXitB63O6NLAFicd5jGPObv_Bg_8CO4r0zxrOY",
+      "scope": "The selected sentence concerns local equilibrium detection. The adjacent questions ask for soliton-producing potentials and the topology of the two relevant classes of singular fibers. The all-hyperbolic interpretation follows the saddle-saddle type of the preceding example.",
+      "source_statement": "Section 3, Problem 4, PDF page 25 explicitly asks when the rational system has nondegenerate saddles of rank zero. The frozen statement gives a proposed criterion for this question."
+    },
+    "dependencies": "The manuscript uses the companion and Stäckel construction in Section 3 of arXiv 2611.39065 version 1. The frozen Lean statement imports Mathlib for polynomial, matrix, and differential operations. The dossier for Problem 16 concerns reflection at a singular wall.",
+    "domains": "The coefficients and phase coordinates are real. Natural-number parameters encode the positive number of degrees of freedom and the multicomponent bound. The denominator determinant defines an open regular set for the cotangent bundle in each presentation.",
+    "nonvacuity": "For two degrees of freedom and two components, take characteristic polynomial s squared minus one. Choose the numerator as the product of the square of that polynomial and the sum of s squared and one. Use denominator s minus two and zero momentum. The denominator is invertible there and both derivative quotients are strictly negative.",
+    "preparer": "site-publication-40d6ffb9385430785f54b721dd50eb02845f9a86",
+    "reviewer": "site-review-J1xAGeXitB63O6NLAFicd5jGPObv_Bg_8CO4r0zxrOY",
+    "source_sha256": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286",
+    "target_digest": "da006283866ee72e8ddfe89f18365bfb0c4d542d31c70e7cdc8d5afbb3d07941"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 3, Problem 4, PDF page 25, the sentence on rank-zero nondegenerate saddle points.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev pose the saddle-point question. Section 3 supplies the metric, the commuting integrals and the separation relation. This registration proposes a polynomial criterion for their question.",
+    "revision": "40d6ffb9385430785f54b721dd50eb02845f9a86",
+    "sha256": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286"
+  },
+  "source_digest": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286",
+  "sources": {
+    "README.md": {
+      "sha256": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    let coefficientPolynomial (w : Fin (k + 1) → ℝ) : Polynomial ℝ :=\n      Finset.univ.sum fun i : Fin (k + 1) => Polynomial.C (w i) * Polynomial.X ^ (k - i.val)\n\n    let spectralPolynomial (w : Fin (k + 1) → ℝ) : Polynomial ℝ :=\n      Polynomial.X ^ (k + 1) + coefficientPolynomial w\n\n    let companion (w : Fin (k + 1) → ℝ) : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      Matrix.of fun i j =>\n        if j.val = 0 then -w i else if j.val = i.val + 1 then 1 else 0\n\n    let cometric (w : Fin (k + 1) → ℝ) : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      Matrix.of fun i j =>\n        if i.val + j.val < k then 0\n        else if i.val + j.val = k then 1\n        else w ⟨i.val + j.val - k - 1, by\n          have hi := i.isLt\n          have hj := j.isLt\n          omega⟩\n\n    let evaluateMatrix (a : Polynomial ℝ) (M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ) :\n        Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      (Finset.range (a.natDegree + 1)).sum fun j => a.coeff j • M ^ j\n\n    let potentialDomain (b : Polynomial ℝ) (w : Fin (k + 1) → ℝ) : Prop :=\n      (evaluateMatrix b (companion w)).det ≠ 0\n\n    let potentialCoefficients (a b : Polynomial ℝ) (w : Fin (k + 1) → ℝ) :\n        Fin (k + 1) → ℝ :=\n      let M := companion w\n      let symmetry := evaluateMatrix a M * (evaluateMatrix b M)⁻¹\n      fun i => symmetry i (Fin.last k)\n\n    let cofactorCoefficient (w : Fin (k + 1) → ℝ) (i : Fin (k + 1)) :\n        Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ :=\n      (companion w) ^ i.val +\n        Finset.univ.sum fun j : Fin i.val =>\n          w ⟨j.val, by\n            have hi := i.isLt\n            have hj := j.isLt\n            omega⟩ • (companion w) ^ (i.val - 1 - j.val)\n\n    let configuration (z : Fin 2 × Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=\n      fun i => z (0, i)\n\n    let momentum (z : Fin 2 × Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=\n      fun i => z (1, i)\n\n    let firstIntegral (a b : Polynomial ℝ) (i : Fin (k + 1))\n        (z : Fin 2 × Fin (k + 1) → ℝ) : ℝ :=\n      let w := configuration z\n      let p := momentum z\n      let kinetic := cofactorCoefficient w i * cometric w\n      (Finset.univ.sum fun u : Fin (k + 1) =>\n        Finset.univ.sum fun v : Fin (k + 1) => p u * kinetic u v * p v) / 2 +\n        potentialCoefficients a b w i\n\n    let basisVector (i : Fin 2 × Fin (k + 1)) : Fin 2 × Fin (k + 1) → ℝ :=\n      fun j => if j = i then 1 else 0\n\n    let hessian (H : (Fin 2 × Fin (k + 1) → ℝ) → ℝ)\n        (z u v : Fin 2 × Fin (k + 1) → ℝ) : ℝ :=\n      fderiv ℝ (fun y => fderiv ℝ H y v) z u\n\n    let linearizedFlow (H : (Fin 2 × Fin (k + 1) → ℝ) → ℝ)\n        (z : Fin 2 × Fin (k + 1) → ℝ) :\n        Matrix (Fin 2 × Fin (k + 1)) (Fin 2 × Fin (k + 1)) ℝ :=\n      Matrix.of fun i j =>\n        if i.1 = 0 then hessian H z (basisVector j) (basisVector (1, i.2))\n        else -hessian H z (basisVector j) (basisVector (0, i.2))\n\n    let splitWithDistinctRoots {ι : Type} [Fintype ι]\n        (a : Polynomial ℝ) (r : ι → ℝ) : Prop :=\n      Function.Injective r ∧ a = Finset.univ.prod (fun i => Polynomial.X - Polynomial.C (r i))\n\n    let isNondegenerateRankZeroSaddle (a b : Polynomial ℝ)\n        (z : Fin 2 × Fin (k + 1) → ℝ) : Prop :=\n      (∀ i : Fin (k + 1), fderiv ℝ (firstIntegral a b i) z = 0) ∧\n      ∃ (weights : Fin (k + 1) → ℝ) (r : Fin 2 × Fin (k + 1) → ℝ),\n        let H : (Fin 2 × Fin (k + 1) → ℝ) → ℝ := fun y =>\n          Finset.univ.sum fun i : Fin (k + 1) => weights i * firstIntegral a b i y\n        (∀ i, r i ≠ 0) ∧ splitWithDistinctRoots (linearizedFlow H z).charpoly r\n\n    let saddleCriterion (a b : Polynomial ℝ) (z : Fin 2 × Fin (k + 1) → ℝ) : Prop :=\n      let w := configuration z\n      let chi := spectralPolynomial w\n      let P := a - b * coefficientPolynomial (potentialCoefficients a b w)\n      momentum z = 0 ∧ chi ^ 2 ∣ P ∧\n        ∃ q : Fin (k + 1) → ℝ, splitWithDistinctRoots chi q ∧\n          ∀ i, P.derivative.derivative.eval (q i) / b.eval (q i) < 0\n\n    let bkmParameters (n : ℕ) (c m : Polynomial ℝ) : Prop :=\n      1 < n ∧ c.Monic ∧ c.natDegree = 2 * (k + 1) + n ∧\n        c.coeff (2 * (k + 1) + n - 1) = 0 ∧\n        m ≠ 0 ∧ m.natDegree ≤ n ∧ ¬ m ∣ c\n\n    ∀ (n : ℕ) (c m a b : Polynomial ℝ),\n      bkmParameters n c m → b ≠ 0 → c * b = m * a →\n      ((a = c ∧ b = m) ∨ IsCoprime a b) →\n      ∀ z : Fin 2 × Fin (k + 1) → ℝ, potentialDomain b (configuration z) →\n        (isNondegenerateRankZeroSaddle a b z ↔ saddleCriterion a b z)\n",
+    "state": "preparing",
+    "target_digest": "da006283866ee72e8ddfe89f18365bfb0c4d542d31c70e7cdc8d5afbb3d07941"
+  },
+  "target_id": "proposition"
+}

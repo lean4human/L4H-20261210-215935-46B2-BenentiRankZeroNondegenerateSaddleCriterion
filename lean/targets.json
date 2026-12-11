@@ -24,6 +24,30 @@
           "value": "这一判据将直接从谱数据识别有理约化系统中的全部全双曲平衡点，并确定哪些奇异纤维适合进一步研究同宿动力学及其相关的类孤子解。"
         }
       },
+      "review": {
+        "boundary_cases": "One degree of freedom is included. Repeated roots and nonreal roots are allowed in the regular domain and fail the simple real root condition on the criterion side. A zero derivative quotient fails the strict inequality. A cancelled factor may change the regular domain for the presentation.",
+        "correspondence": {
+          "conclusion": "The point is a fully hyperbolic rank-zero equilibrium exactly when the momentum vanishes, the characteristic polynomial squared divides the residual, and all characteristic roots are distinct real numbers with the strict negative derivative quotient.",
+          "correspondence": "The companion dimensions are related by taking the Lean parameter one less than the number of degrees of freedom. Last-column extraction gives the coefficients in descending powers, and the characteristic polynomials in the two root tests belong to different matrices.",
+          "definitions": "Equations (18) and (19) supply the companion tensor and cometric. Propositions 3.1 and 3.2 supply the integrals. Equation (24) supplies the potential, and Example 3.2 gives the sign convention for the separation potential.",
+          "hypotheses": "Use the normalized multicomponent rational family of Section 3. For each presentation the denominator must be nonzero and invertible at the companion matrix. Every real phase point of that domain is quantified.",
+          "reviewer": "site-review-J1xAGeXitB63O6NLAFicd5jGPObv_Bg_8CO4r0zxrOY",
+          "scope": "The selected sentence concerns local equilibrium detection. The adjacent questions ask for soliton-producing potentials and the topology of the two relevant classes of singular fibers. The all-hyperbolic interpretation follows the saddle-saddle type of the preceding example.",
+          "source_statement": "Section 3, Problem 4, PDF page 25 explicitly asks when the rational system has nondegenerate saddles of rank zero. The frozen statement gives a proposed criterion for this question."
+        },
+        "dependencies": "The manuscript uses the companion and Stäckel construction in Section 3 of arXiv 2611.39065 version 1. The frozen Lean statement imports Mathlib for polynomial, matrix, and differential operations. The dossier for Problem 16 concerns reflection at a singular wall.",
+        "domains": "The coefficients and phase coordinates are real. Natural-number parameters encode the positive number of degrees of freedom and the multicomponent bound. The denominator determinant defines an open regular set for the cotangent bundle in each presentation.",
+        "evidence": {
+          "audit_sha256": "00dea89343e3cbfd708d46d0055985e9feeb4ee47643e998caa5f4d3ecff1939",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1618da23aa9c9512695a680dff06bebf14c9f5af0bb74eafe813e281a1ae7b10"
+        },
+        "nonvacuity": "For two degrees of freedom and two components, take characteristic polynomial s squared minus one. Choose the numerator as the product of the square of that polynomial and the sum of s squared and one. Use denominator s minus two and zero momentum. The denominator is invertible there and both derivative quotients are strictly negative.",
+        "preparer": "site-publication-40d6ffb9385430785f54b721dd50eb02845f9a86",
+        "reviewer": "site-review-J1xAGeXitB63O6NLAFicd5jGPObv_Bg_8CO4r0zxrOY",
+        "source_sha256": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286",
+        "target_digest": "da006283866ee72e8ddfe89f18365bfb0c4d542d31c70e7cdc8d5afbb3d07941"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "40d6ffb9385430785f54b721dd50eb02845f9a86",
         "sha256": "5ded7972fdbd8b6e2809ce927dbb29d83d26ba26d8e491a71b2208d1bc3c9286"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da006283866ee72e8ddfe89f18365bfb0c4d542d31c70e7cdc8d5afbb3d07941"
     }
   }
